@@ -1,0 +1,90 @@
+import { Client, Expense, Revenue } from "@/types";
+
+export const clients: Client[] = [
+  { id: "c1", nom: "Mairie de Rennes", ville: "Rennes", zone: "FRR" },
+  { id: "c2", nom: "Conseil Régional Bretagne", ville: "Brest", zone: "FRR+" },
+  { id: "c3", nom: "SAS Dupont", ville: "Paris", zone: "Standard" },
+  { id: "c4", nom: "Communauté de Communes du Pays de Fougères", ville: "Fougères", zone: "FRR" },
+  { id: "c5", nom: "Cabinet Martin & Associés", ville: "Lyon", zone: "Standard" },
+];
+
+export const expenses: Expense[] = [
+  {
+    id: "e1",
+    chronoId: "NDF25-001",
+    label: "Déplacement client Rennes",
+    montant_ht: 245.00,
+    tva: 20,
+    type: "NDF",
+    source: "Pro",
+    transmis_comptable: true,
+  },
+  {
+    id: "e2",
+    chronoId: "NDF25-002",
+    label: "Fournitures bureau",
+    montant_ht: 89.50,
+    tva: 20,
+    type: "Facture",
+    source: "Pro",
+    transmis_comptable: false,
+  },
+  {
+    id: "e3",
+    chronoId: "NDF25-003",
+    label: "Indemnités kilométriques - Mars",
+    montant_ht: 312.40,
+    tva: 0,
+    type: "IK",
+    source: "Perso",
+    transmis_comptable: false,
+  },
+  {
+    id: "e4",
+    chronoId: "NDF25-004",
+    label: "Repas client Paris",
+    montant_ht: 67.80,
+    tva: 10,
+    type: "NDF",
+    source: "Pro",
+    transmis_comptable: true,
+  },
+  {
+    id: "e5",
+    chronoId: "NDF25-005",
+    label: "Licence logiciel comptabilité",
+    montant_ht: 450.00,
+    tva: 20,
+    type: "Facture",
+    source: "Pro",
+    transmis_comptable: true,
+  },
+  {
+    id: "e6",
+    chronoId: "NDF25-006",
+    label: "Hébergement mission Brest",
+    montant_ht: 125.00,
+    tva: 10,
+    type: "NDF",
+    source: "Pro",
+    transmis_comptable: false,
+  },
+  {
+    id: "e7",
+    chronoId: "NDF25-007",
+    label: "Achat cartouches imprimante",
+    montant_ht: 58.30,
+    tva: 20,
+    type: "Facture",
+    source: "Perso",
+    transmis_comptable: false,
+  },
+];
+
+export const revenues: Revenue[] = [
+  { id: "r1", client_id: "c1", montant_ht: 4500, tva: 20, jours_prestes: 5, date: "2025-01-15" },
+  { id: "r2", client_id: "c2", montant_ht: 7200, tva: 20, jours_prestes: 8, date: "2025-02-01" },
+  { id: "r3", client_id: "c3", montant_ht: 3600, tva: 20, jours_prestes: 4, date: "2025-02-20" },
+  { id: "r4", client_id: "c1", montant_ht: 5400, tva: 20, jours_prestes: 6, date: "2025-03-10" },
+  { id: "r5", client_id: "c5", montant_ht: 9000, tva: 20, jours_prestes: 10, date: "2025-03-15" },
+];

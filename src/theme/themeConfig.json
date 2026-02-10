@@ -1,0 +1,34 @@
+{
+  "light": {
+    "sidebar_bg": "#1e293b",
+    "sidebar_text": "#f1f5f9",
+    "sidebar_hover": "#334155",
+    "sidebar_active": "#3b82f6",
+    "button_primary": "#3b82f6",
+    "button_primary_hover": "#2563eb",
+    "background_app": "#f8fafc",
+    "background_card": "#ffffff",
+    "text_primary": "#0f172a",
+    "text_secondary": "#64748b",
+    "border_color": "#e2e8f0",
+    "status_success": "#22c55e",
+    "status_warning": "#f59e0b",
+    "status_danger": "#ef4444"
+  },
+  "dark": {
+    "sidebar_bg": "#0f172a",
+    "sidebar_text": "#e2e8f0",
+    "sidebar_hover": "#1e293b",
+    "sidebar_active": "#3b82f6",
+    "button_primary": "#3b82f6",
+    "button_primary_hover": "#60a5fa",
+    "background_app": "#020617",
+    "background_card": "#0f172a",
+    "text_primary": "#f1f5f9",
+    "text_secondary": "#94a3b8",
+    "border_color": "#1e293b",
+    "status_success": "#4ade80",
+    "status_warning": "#fbbf24",
+    "status_danger": "#f87171"
+  }
+}

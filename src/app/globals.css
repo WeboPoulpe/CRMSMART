@@ -1,0 +1,24 @@
+@import "../../node_modules/tailwindcss/index.css";
+
+@theme {
+  --color-sidebar-bg: var(--sidebar-bg);
+  --color-sidebar-text: var(--sidebar-text);
+  --color-sidebar-hover: var(--sidebar-hover);
+  --color-sidebar-active: var(--sidebar-active);
+  --color-btn-primary: var(--button-primary);
+  --color-btn-primary-hover: var(--button-primary-hover);
+  --color-app-bg: var(--background-app);
+  --color-card-bg: var(--background-card);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-border: var(--border-color);
+  --color-success: var(--status-success);
+  --color-warning: var(--status-warning);
+  --color-danger: var(--status-danger);
+}
+
+body {
+  background-color: var(--background-app);
+  color: var(--text-primary);
+  transition: background-color 0.2s, color 0.2s;
+}

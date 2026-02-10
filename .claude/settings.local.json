@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx create-next-app:*)",
+      "Bash(npm install:*)",
+      "Bash(npx prisma db push:*)",
+      "Bash(npx tsx:*)",
+      "Bash(node -e:*)",
+      "Bash(npx next build)",
+      "Bash(curl:*)",
+      "Bash(netstat:*)",
+      "Bash(findstr:*)",
+      "Bash(npx next dev:*)",
+      "Bash(ping:*)",
+      "Bash(cmd /c \"netstat -ano | findstr :3000\")",
+      "Bash(npm run dev:*)",
+      "Bash(cmd /c \"taskkill /IM node.exe /F\")",
+      "Bash(cmd /c \"rmdir /s /q c:\\\\Users\\\\Maxence\\\\Desktop\\\\SAAS\\\\CRMSMART\\\\.next\")",
+      "Bash(xargs:*)"
+    ]
+  }
+}

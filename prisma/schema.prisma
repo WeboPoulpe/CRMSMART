@@ -1,0 +1,276 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// --- Enums ---
+
+enum Zone {
+  FRR
+  FRR_PLUS
+  STANDARD
+}
+
+enum ExpenseType {
+  NDF
+  FACTURE
+  IK
+}
+
+enum PaymentSource {
+  PRO
+  PERSO
+}
+
+enum ExpenseCategory {
+  TRANSPORT
+  HEBERGEMENT
+  RESTAURATION
+  FOURNITURES
+  LOGICIEL
+  TELECOM
+  AUTRE
+}
+
+enum DealStage {
+  PROSPECT
+  DEVIS_ENVOYE
+  SIGNE
+  PERDU
+}
+
+enum MovementType {
+  ENTREE
+  SORTIE
+  CORRECTION
+  VENTE
+}
+
+// --- Models ---
+
+model Client {
+  id           String   @id @default(cuid())
+  nom          String
+  contactName  String?  // Prénom + Nom du contact
+  streetNumber String?  // Numéro de rue
+  streetName   String?  // Nom de la rue
+  zipCode      String?  // Code postal
+  ville        String
+  zone         Zone     @default(STANDARD)
+  email        String?
+  telephone    String?
+  siret        String?
+  notes        String?  // Notes libres (historique, particularités)
+  actif        Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  invoices        Invoice[]
+  deals           Deal[]
+  travelFavorites TravelFavorite[]
+
+  @@map("clients")
+}
+
+model Deal {
+  id           String    @id @default(cuid())
+  projet       String
+  clientId     String
+  montantHt    Float
+  stage        DealStage @default(PROSPECT)
+  dateRelance  DateTime?
+  dateCloture  DateTime? // Date de clôture prévue
+  probabilite  Int       @default(50) // Probabilité de conversion (%)
+  position     Int       @default(0)
+  notes        String?
+  convertedInvoiceId String?
+  archive      Boolean   @default(false)
+  dateEntree   DateTime  @default(now()) // Date d'entrée dans le pipeline
+  dateSortie   DateTime? // Date de sortie (archivage/conversion)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  client Client @relation(fields: [clientId], references: [id])
+
+  @@index([stage])
+  @@index([clientId])
+  @@index([archive])
+  @@map("deals")
+}
+
+model Expense {
+  id              String          @id @default(cuid())
+  chronoGlobal    String          @unique // NDF25-001 (global counter)
+  chronoCategorie String          // IK25-001 (per-category counter)
+  label           String
+  montantHt       Float
+  tva             Float           @default(20)
+  type            ExpenseType
+  categorie       ExpenseCategory @default(AUTRE)
+  source          PaymentSource   @default(PRO)
+  transmisComptable Boolean       @default(false)
+  datePaiement    DateTime
+  km              Float?          // Kilomètres (pour IK)
+  trajet          String?         // Ex: "AR Soulaines-Troyes"
+  notes           String?
+  recurringExpenseId String?     // Lien vers la dépense récurrente source
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+
+  @@index([type])
+  @@index([source])
+  @@index([datePaiement])
+  @@index([recurringExpenseId])
+  @@map("expenses")
+}
+
+model RecurringExpense {
+  id              String          @id @default(cuid())
+  label           String
+  montantHt       Float
+  tva             Float           @default(20)
+  type            ExpenseType     @default(NDF)
+  categorie       ExpenseCategory @default(AUTRE)
+  source          PaymentSource   @default(PRO)
+  dayOfMonth      Int             @default(1)  // Jour de génération (1-28)
+  startDate       DateTime        @default(now())
+  active          Boolean         @default(true)
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+
+  @@index([active])
+  @@map("recurring_expenses")
+}
+
+model TravelFavorite {
+  id        String   @id @default(cuid())
+  label     String   // Ex: "AR Soulaines-Reims"
+  distance  Float    // Kilomètres
+  clientId  String?
+  createdAt DateTime @default(now())
+
+  client Client? @relation(fields: [clientId], references: [id])
+
+  @@map("travel_favorites")
+}
+
+model Setting {
+  id    String @id @default(cuid())
+  key   String @unique
+  value String // JSON string
+
+  @@map("settings")
+}
+
+model Invoice {
+  id            String   @id @default(cuid())
+  reference     String   @unique // FAC25-001
+  clientId      String
+  montantHt     Float
+  tva           Float    @default(20)
+  joursPrestes  Int
+  tjm           Float    // Taux Journalier Moyen
+  dateFacture   DateTime
+  datePaiement  DateTime?
+  payee         Boolean  @default(false)
+  notes         String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  client Client @relation(fields: [clientId], references: [id])
+
+  @@index([clientId])
+  @@index([dateFacture])
+  @@map("invoices")
+}
+
+// --- ERP Modules ---
+
+model Module {
+  id          String  @id @default(cuid())
+  key         String  @unique
+  label       String
+  description String?
+  icon        String?
+  enabled     Boolean @default(true)
+  position    Int     @default(0)
+  category    String  @default("general")
+  isPremium   Boolean @default(false)
+  price       Float?  // Prix mensuel en euros (null = gratuit)
+
+  @@map("modules")
+}
+
+// --- Stock / Inventory ---
+
+model Product {
+  id          String   @id @default(cuid())
+  name        String
+  reference   String?  @unique
+  barcode     String?  @unique
+  description String?
+  prixAchat   Float    @default(0)
+  prixVente   Float    @default(0)
+  tva         Float    @default(20)
+  unite       String   @default("unité")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  stocks    Stock[]
+  movements StockMovement[]
+
+  @@map("products")
+}
+
+model Warehouse {
+  id        String   @id @default(cuid())
+  name      String
+  address   String?
+  isDefault Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  stocks    Stock[]
+  movements StockMovement[]
+
+  @@map("warehouses")
+}
+
+model Stock {
+  id          String    @id @default(cuid())
+  productId   String
+  warehouseId String
+  quantity    Int       @default(0)
+  minQuantity Int       @default(0)
+  updatedAt   DateTime  @updatedAt
+
+  product   Product   @relation(fields: [productId], references: [id])
+  warehouse Warehouse @relation(fields: [warehouseId], references: [id])
+
+  @@unique([productId, warehouseId])
+  @@index([productId])
+  @@index([warehouseId])
+  @@map("stocks")
+}
+
+model StockMovement {
+  id          String       @id @default(cuid())
+  productId   String
+  warehouseId String
+  type        MovementType
+  quantity    Int
+  reason      String?
+  reference   String?
+  createdAt   DateTime     @default(now())
+
+  product   Product   @relation(fields: [productId], references: [id])
+  warehouse Warehouse @relation(fields: [warehouseId], references: [id])
+
+  @@index([productId])
+  @@index([warehouseId])
+  @@index([createdAt])
+  @@map("stock_movements")
+}
