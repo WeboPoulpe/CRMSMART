@@ -16,7 +16,10 @@
       "Bash(npm run dev:*)",
       "Bash(cmd /c \"taskkill /IM node.exe /F\")",
       "Bash(cmd /c \"rmdir /s /q c:\\\\Users\\\\Maxence\\\\Desktop\\\\SAAS\\\\CRMSMART\\\\.next\")",
-      "Bash(xargs:*)"
+      "Bash(xargs:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)"
     ]
   }
 }
